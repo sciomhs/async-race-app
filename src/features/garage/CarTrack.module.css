@@ -1,0 +1,48 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.name {
+  margin-left: 0.5rem;
+  font-weight: 600;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.track {
+  position: relative;
+  height: 3rem;
+  border-bottom: 2px dashed var(--color-border);
+  overflow: hidden;
+}
+
+.car {
+  position: absolute;
+  left: 0;
+  bottom: 0.25rem;
+  width: 3.5rem;
+  will-change: transform;
+}
+
+.icon {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flag {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.35rem;
+  font-size: 1.5rem;
+}
