@@ -10,8 +10,11 @@ interface RaceActions {
   resetRace: () => Promise<void>;
 }
 
-/* Page-level race orchestration: start all cars, announce and persist the
- * winner, and reset every car back to the start line. */
+/*
+ * The logic behind the page's Race and Reset buttons. The controller does the
+ * racing; this hook handles the React side: flip the "racing" flag, show the
+ * winner banner, and save the winner to the server.
+ */
 export function useRace(cars: Car[]): RaceActions {
   const controller = useRaceController();
   const dispatch = useAppDispatch();
@@ -24,11 +27,11 @@ export function useRace(cars: Car[]): RaceActions {
     }
     dispatch(setWinner(null));
     dispatch(setRacing(true));
-    const result = await controller.startRace(ids);
+    const result = await controller.startRace(ids); // resolves with the first finisher
     const car = result ? carsById.get(result.id) : undefined;
     if (result && car) {
-      dispatch(setWinner({ name: car.name, time: result.time }));
-      await recordWinner(dispatch, result);
+      dispatch(setWinner({ name: car.name, time: result.time })); // show the banner
+      await recordWinner(dispatch, result); // create or update the winners record
     }
   }, [controller, dispatch, ids, carsById]);
 

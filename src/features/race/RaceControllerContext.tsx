@@ -4,14 +4,25 @@ import { useAppDispatch } from '@/app/hooks';
 import { RaceController } from '@/services/engine/RaceController';
 import { resetAll, setCarStatus } from './raceSlice';
 
+/*
+ * Why this file exists: the RaceController is a plain class, but every car row
+ * and the Race/Reset buttons all need to talk to the SAME instance. React
+ * Context shares that one instance down the tree without prop-drilling.
+ *
+ *   RaceControllerProvider  -> creates one controller, cleans it up on unmount
+ *   useRaceController()      -> any component grabs that controller
+ *
+ * The controller reports each car's status by dispatching to raceSlice, which
+ * is what drives the disabled state of the Start/Stop buttons.
+ */
 const RaceControllerContext = createContext<RaceController | null>(null);
 
 interface ProviderProps {
   children: ReactNode;
 }
 
-/* Owns a single RaceController for the cars currently on screen and tears it
- * down on unmount so leaving the view cancels any running race cleanly. */
+/* Creates one controller for the cars on screen and tears it down on unmount,
+ * so leaving the Garage view cancels any running race cleanly. */
 export function RaceControllerProvider({ children }: ProviderProps) {
   const dispatch = useAppDispatch();
   const ref = useRef<RaceController | null>(null);

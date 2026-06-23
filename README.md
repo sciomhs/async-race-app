@@ -72,6 +72,34 @@ Persistent state (page numbers, form inputs, sort order) lives in the Redux stor
 switching between Garage and Winners never loses it. Leaving the Garage mid-race resets the
 race — a predictable, error-free choice the spec explicitly permits.
 
+### How a race works (step by step)
+
+When you click **Race**, `useRace` calls `RaceController.startRace(ids)`, and for each car:
+
+1. **Start the engine** — `PATCH /engine?status=started` returns `{ velocity, distance }`.
+2. **Animate** — the car needs `distance / velocity` ms to cross the track, so the controller
+   slides it with `element.animate(...)` for exactly that long.
+3. **Drive** — `PATCH /engine?status=drive` either succeeds (engine fine the whole way) or
+   returns **500** (engine broke). On 500 the controller `pause()`s the car where it is.
+4. **Finish** — a car "finishes" when its drive succeeds and its animation reaches the end.
+
+`startRace` uses `Promise.any`, so it resolves with the **first car to finish** — that is the
+winner. If every car breaks, `Promise.any` rejects and we show no banner. The winner's name
+and time go into the banner, and `recordWinner` saves it (`+1` win, keep the best time).
+**Reset** aborts everything and rewinds each car to the start.
+
+### The pieces and why each exists
+
+| File | One-line job |
+| --- | --- |
+| `services/engine/engineApi.ts` | The 3 raw engine requests (start, stop, drive). |
+| `services/engine/RaceController.ts` | A plain class that runs the cars: requests + animation + cancellation. Has no React, so it is easy to test. |
+| `features/race/RaceControllerContext.tsx` | Shares **one** controller instance with every car on the page (no prop-drilling). |
+| `features/race/useRegisterCar.ts` | Each car hands its DOM elements to the controller so it can animate them. |
+| `features/race/useRace.ts` | The Race/Reset button logic: flip the racing flag, show + save the winner. |
+| `features/race/raceSlice.ts` | Each car's status (`idle`/`driving`/`broken`…), which decides button disabled states. |
+| `services/api/*.ts` | RTK Query: car/winner CRUD, pagination, server-side sorting, cache invalidation. |
+
 ---
 
 ## Checklist — 400 / 400 pts
