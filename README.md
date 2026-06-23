@@ -76,10 +76,10 @@ race — a predictable, error-free choice the spec explicitly permits.
 
 ## Checklist — 400 / 400 pts
 
-### 🚀 UI Deployment
+###  UI Deployment
 - [x] Deploy the UI (Netlify config included: `netlify.toml` + `public/_redirects`)
 
-### ✅ Requirements to Commits and Repository
+###  Requirements to Commits and Repository
 - [x] Commit guidelines compliance (Conventional Commits, lowercase types)
 - [x] Checklist included in `README.md`
 - [x] Score calculation included
@@ -99,13 +99,13 @@ race — a predictable, error-free choice the spec explicitly permits.
 - [x] **Pagination (10)** — 7 cars per page
 - [x] **Extra (20)** — "No cars" empty message; removing the last car on a page returns to the previous page
 
-### 🏆 Winners View — 50 / 50
+###  Winners View — 50 / 50
 - [x] **Display Winners (15)**
 - [x] **Pagination (10)** — 10 winners per page
 - [x] **Winners Table (15)** — №, image, name, wins, best time; wins increment, best time kept
 - [x] **Sorting (10)** — by wins and time, ASC/DESC, server-side over the whole dataset
 
-### 🚗 Race — 170 / 170
+###  Race — 170 / 170
 - [x] **Start Engine Animation (20)** — start → velocity → animate + drive; 500 stops the car in place
 - [x] **Stop Engine Animation (20)** — stop → car returns to its start position
 - [x] **Responsive Animation (30)** — fluid down to 500px screens
@@ -115,7 +115,7 @@ race — a predictable, error-free choice the spec explicitly permits.
 - [x] **Button States (20)** — start disabled while driving, stop disabled at the start line
 - [x] **Actions during the race (50)** — pagination locked, in-flight requests aborted, view-switch resets; predictable, no console errors
 
-### 🎨 Prettier and ESLint — 10 / 10
+###  Prettier and ESLint — 10 / 10
 - [x] **Prettier (5)** — `format` and `ci:format` scripts
 - [x] **ESLint (5)** — Airbnb config, `lint` script, strict TypeScript
 
