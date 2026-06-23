@@ -22,6 +22,8 @@ export function GarageView() {
   const cars = data?.items ?? [];
   const totalPages = pageCount(total, CARS_PER_PAGE);
 
+  // If deleting the last car on a page leaves the current page out of range,
+  // step back to the last real page (the spec's "hide the empty page" rule).
   useEffect(() => {
     if (page > totalPages) {
       dispatch(setGaragePage(totalPages));

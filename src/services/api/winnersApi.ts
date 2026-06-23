@@ -14,6 +14,8 @@ export const winnersApi = createApi({
   tagTypes: ['Winners', 'Winner'],
   endpoints: (builder) => ({
     getWinners: builder.query<Page<Winner>, WinnersQuery>({
+      // Sorting is done by the SERVER (_sort/_order), so the whole table is
+      // ordered, not just the 10 rows on screen. _page/_limit do the paging.
       query: ({ page, sort, order }) => ({
         url: ENDPOINTS.winners,
         params: { _page: page, _limit: WINNERS_PER_PAGE, _sort: sort, _order: order },
@@ -25,6 +27,8 @@ export const winnersApi = createApi({
       providesTags: [{ type: 'Winners', id: LIST_ID }],
     }),
     getWinnerById: builder.query<Winner | null, number>({
+      // A custom queryFn so a 404 (car never won) becomes `null` instead of an
+      // error — recordWinner uses that to decide between create and update.
       queryFn: async (id, _api, _opts, fetchWithBQ) => {
         const result = await fetchWithBQ(`${ENDPOINTS.winners}/${id}`);
         if (result.error) {

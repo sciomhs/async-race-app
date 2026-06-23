@@ -13,6 +13,8 @@ export const garageApi = createApi({
   tagTypes: ['Cars', 'Car'],
   endpoints: (builder) => ({
     getCars: builder.query<Page<Car>, number>({
+      // One page of 7 cars. The body is just the array, so we read the TOTAL
+      // number of cars from the X-Total-Count response header (for pagination).
       query: (page) => ({
         url: ENDPOINTS.garage,
         params: { _page: page, _limit: CARS_PER_PAGE },
@@ -21,6 +23,8 @@ export const garageApi = createApi({
         items,
         total: readTotalCount(meta, items.length),
       }),
+      // Cache tags: this query is tagged with the list + each car id. Any
+      // mutation that invalidates those tags makes this page refetch itself.
       providesTags: (result) => [
         { type: 'Cars' as const, id: LIST_ID },
         ...(result?.items ?? []).map((car) => ({ type: 'Car' as const, id: car.id })),

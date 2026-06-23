@@ -35,6 +35,8 @@ export async function toggleEngine(
 /* Switches the engine to drive mode; throws EngineBrokenError on a 500. */
 export async function drive(id: number, signal: AbortSignal): Promise<void> {
   const response = await fetch(engineUrl(id, DRIVE_STATUS), { method: 'PATCH', signal });
+  // 500 means the engine broke mid-track: throw the typed error so the
+  // controller knows to freeze the car instead of finishing it.
   if (response.status === ENGINE_BROKEN_STATUS) {
     throw new EngineBrokenError(id);
   }

@@ -40,6 +40,8 @@ const raceSlice = createSlice({
 export const { setCarStatus, clearCarStatus, setWinner, setRacing, resetAll } = raceSlice.actions;
 export default raceSlice.reducer;
 
+// Returns a selector for one car's status. A car with no entry yet counts as
+// 'idle', so a fresh car shows the right (enabled Start / disabled Stop) state.
 export const selectCarStatus =
   (id: number) =>
   (state: RootState): CarEngineStatus =>

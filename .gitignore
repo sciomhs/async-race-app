@@ -3,6 +3,9 @@ dist
 dist-ssr
 vite.config.d.ts
 *.tsbuildinfo
+
+# Personal study notes — never publish
+EXPLAIN-RU.md
 coverage
 *.local
 .DS_Store

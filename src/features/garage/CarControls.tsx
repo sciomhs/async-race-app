@@ -19,6 +19,8 @@ export function CarControls({
   onStart,
   onStop,
 }: CarControlsProps) {
+  // "engaged" = the car is doing anything other than sitting at the start line.
+  // Start (A) is disabled while engaged; Stop (B) is disabled when it is idle.
   const engaged = status !== 'idle';
   return (
     <div className={styles.controls}>
