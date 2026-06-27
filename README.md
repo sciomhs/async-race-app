@@ -1,4 +1,4 @@
-# 🏎️ Async Race
+#  Async Race
 
 A Single Page Application for managing a collection of radio-controlled cars and running
 drag races between them. Built with **React 18 + TypeScript (strict) + Redux Toolkit**.
